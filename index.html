@@ -1,55 +1,399 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Language & Name</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaSpark — Learn a Language</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; margin-top: 80px; background: #f4f4f9; }
-    .card { background: #fff; padding: 30px; border-radius: 10px; display: inline-block; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    select, input, button { padding: 10px 15px; font-size: 16px; margin-top: 12px; }
-    button { background: #007bff; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
-    button:hover { background: #0056b3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      color: #1f2937;
+    }
+    .app {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(31, 41, 55, 0.25);
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+    .brand { font-weight: 700; color: #4f46e5; font-size: 15px; }
+    .progress {
+      width: 100%;
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #4f46e5, #ec4899);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .hero-img {
+      width: 100%;
+      height: 120px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eef2ff, #fce7f3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 6px; color: #111827; }
+    .subtitle { text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+    .option-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .option-card:hover { border-color: #818cf8; transform: translateY(-2px); }
+    .option-card.selected { border-color: #4f46e5; background: #eef2ff; }
+    .option-icon { font-size: 32px; margin-bottom: 6px; display: block; }
+    .option-title { font-weight: 600; font-size: 16px; color: #111827; }
+    .option-sub { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .level-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .level-card.selected { border-color: #4f46e5; background: #eef2ff; }
+    .level-emoji { font-size: 28px; }
+    .level-text h4 { font-size: 16px; font-weight: 600; color: #111827; }
+    .level-text p { font-size: 12px; color: #6b7280; }
+    .field { margin-bottom: 16px; text-align: left; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+    .field input {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      outline: none;
+    }
+    .field input:focus { border-color: #4f46e5; }
+    .btn-row { display: flex; gap: 12px; margin-top: 8px; }
+    .btn {
+      flex: 1;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(90deg, #4f46e5, #7c3aed); color: #ffffff; }
+    .btn-secondary { background: #f3f4f6; color: #374151; flex: 0.45; }
+    .summary-pill {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 0 auto 14px;
+    }
+    .center { text-align: center; }
+    .lesson-box, .quiz-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .lesson-word {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed #d1d5db;
+      font-size: 14px;
+    }
+    .lesson-word:last-child { border-bottom: none; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-top: 8px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { border-color: #10b981; background: #d1fae5; }
+    .quiz-opt.wrong { border-color: #ef4444; background: #fee2e2; }
     .hidden { display: none; }
+    .error { color: #dc2626; font-size: 13px; text-align: center; margin-bottom: 10px; min-height: 18px; }
   </style>
 </head>
 <body>
-  <div id="page1" class="card">
-    <h2>Which language do you want to learn?</h2>
-    <select id="langSelect">
-      <option value="">-- Select a language --</option>
-      <option value="Hindi">Hindi</option>
-      <option value="Marathi">Marathi</option>
-      <option value="English">English</option>
-      <option value="Spanish">Spanish</option>
-    </select><br>
-    <button onclick="goToPage2()">Next Page</button>
-  </div>
+  <div class="app">
+    <div class="top-bar">
+      <div class="brand">🌐 LinguaSpark</div>
+      <div id="stepLabel">Page 1 of 5</div>
+    </div>
 
-  <div id="page2" class="card hidden">
-    <h2>Great choice! You selected: <span id="chosenLang"></span></h2>
-    <input id="nameInput" type="text" placeholder="Enter your name..."><br>
-    <button onclick="showWelcome()">Submit</button>
-  </div>
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
 
-  <div id="page3" class="card hidden">
-    <h1 id="welcomeMsg"></h1>
-    <button onclick="location.reload()">Go back to start</button>
+    <!-- PAGE 1 -->
+    <div id="page1">
+      <div class="hero-img"><span style="font-size:44px;">🌍 💬 ✨</span></div>
+      <h2>Choose Your Language</h2>
+      <p class="subtitle">Pick one of the 4 languages you want to start learning</p>
+      <div class="grid-2">
+        <div class="option-card" onclick="selectLanguage(this, 'Hindi')">
+          <span class="option-icon">🇮🇳</span>
+          <div class="option-title">Hindi</div>
+          <div class="option-sub">हिन्दी</div>
+        </div>
+        <div class="option-card" onclick="selectLanguage(this, 'Marathi')">
+          <span class="option-icon">🪔</span>
+          <div class="option-title">Marathi</div>
+          <div class="option-sub">मराठी</div>
+        </div>
+        <div class="option-card" onclick="selectLanguage(this, 'English')">
+          <span class="option-icon">🇬🇧</span>
+          <div class="option-title">English</div>
+          <div class="option-sub">Global</div>
+        </div>
+        <div class="option-card" onclick="selectLanguage(this, 'Spanish')">
+          <span class="option-icon">🇪🇸</span>
+          <div class="option-title">Spanish</div>
+          <div class="option-sub">Español</div>
+        </div>
+      </div>
+      <div class="error" id="err1"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="goPage2()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="hidden">
+      <div class="hero-img"><span style="font-size:44px;">🧑‍🎓</span></div>
+      <h2>Tell Us About You</h2>
+      <p class="subtitle">We'll personalize your <strong id="p2Lang"></strong> journey</p>
+      <div class="field">
+        <label for="userName">Your Name</label>
+        <input type="text" id="userName" name="user_name" placeholder="e.g., Aarav Sharma" />
+      </div>
+      <div class="field">
+        <label for="userAge">Your Age</label>
+        <input type="number" id="userAge" name="user_age" placeholder="e.g., 18" min="5" max="120" />
+      </div>
+      <div class="error" id="err2"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="showPage(1)">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="goPage3()">Next →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="hidden">
+      <div class="center"><span class="summary-pill" id="p3Badge"></span></div>
+      <h2>Select Your Level</h2>
+      <p class="subtitle">Where are you starting from today?</p>
+      <div class="stack">
+        <div class="level-card" onclick="selectLevel(this, 'Beginner')">
+          <span class="level-emoji">🌱</span>
+          <div class="level-text"><h4>Beginner</h4><p>Just starting out — greetings &amp; basic words</p></div>
+        </div>
+        <div class="level-card" onclick="selectLevel(this, 'Intermediate')">
+          <span class="level-emoji">🚀</span>
+          <div class="level-text"><h4>Intermediate</h4><p>I know basics — ready for everyday sentences</p></div>
+        </div>
+        <div class="level-card" onclick="selectLevel(this, 'Advance')">
+          <span class="level-emoji">🏆</span>
+          <div class="level-text"><h4>Advance</h4><p>Comfortable speaking — polish fluency &amp; idioms</p></div>
+        </div>
+      </div>
+      <div class="error" id="err3"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="showPage(2)">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="goPage4()">Next →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="page4" class="hidden">
+      <div class="hero-img"><span style="font-size:44px;">🧠 📚</span></div>
+      <h2>Ready, <span id="p4Name"></span>?</h2>
+      <p class="subtitle">Choose how you want to begin your <strong id="p4Info"></strong></p>
+      <div class="grid-2">
+        <div class="option-card" onclick="selectMode(this, 'quiz')">
+          <span class="option-icon">📝</span>
+          <div class="option-title">Start Quiz</div>
+          <div class="option-sub">Test what you already know</div>
+        </div>
+        <div class="option-card" onclick="selectMode(this, 'learn')">
+          <span class="option-icon">📖</span>
+          <div class="option-title">Start Learning</div>
+          <div class="option-sub">View quick starter phrases</div>
+        </div>
+      </div>
+      <div class="error" id="err4"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="showPage(3)">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="goPage5()">Let's Go →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div id="page5" class="hidden">
+      <div class="center"><span class="summary-pill" id="p5Summary"></span></div>
+      <h2 id="p5Title">Your First Step</h2>
+      <p class="subtitle" id="p5Subtitle"></p>
+      <div id="p5Content"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="showPage(4)">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="restartApp()">Start Over ↺</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    let selectedLanguage = "";
-    function goToPage2() {
-      selectedLanguage = document.getElementById("langSelect").value;
-      if (!selectedLanguage) return alert("Please select a language.");
-      document.getElementById("chosenLang").textContent = selectedLanguage;
-      document.getElementById("page1").classList.add("hidden");
-      document.getElementById("page2").classList.remove("hidden");
+    const state = { language: "", name: "", age: "", level: "", mode: "" };
+    const lessons = {
+      Hindi: [["Hello", "नमस्ते (Namaste)"], ["Thank you", "धन्यवाद (Dhanyavaad)"], ["How are you?", "आप कैसे हैं?"]],
+      Marathi: [["Hello", "नमस्कार (Namaskar)"], ["Thank you", "धन्यवाद (Dhanyavaad)"], ["How are you?", "तुम्ही कसे आहात?"]],
+      English: [["Polite greeting", "Hello, nice to meet you!"], ["Gratitude", "Thank you very much."], ["Checking in", "How is your day going?"]],
+      Spanish: [["Hello", "Hola"], ["Thank you", "Gracias"], ["How are you?", "¿Cómo estás?"]]
+    };
+    const quizzes = {
+      Hindi: { q: "How do you say 'Hello' in Hindi?", opts: ["Namaste", "Hola", "Adiós"], ans: 0 },
+      Marathi: { q: "How do you say 'Hello' in Marathi?", opts: ["Bonjour", "Namaskar", "Ciao"], ans: 1 },
+      English: { q: "Which phrase is a polite greeting?", opts: ["Nice to meet you!", "Go away", "Later"], ans: 0 },
+      Spanish: { q: "How do you say 'Thank you' in Spanish?", opts: ["Gracias", "Por favor", "Hola"], ans: 0 }
+    };
+
+    function showPage(num) {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById("page" + i).classList.toggle("hidden", i !== num);
+      }
+      document.getElementById("stepLabel").textContent = `Page ${num} of 5`;
+      document.getElementById("progressFill").style.width = `${num * 20}%`;
     }
-    function showWelcome() {
-      const name = document.getElementById("nameInput").value.trim();
-      if (!name) return alert("Please enter your name.");
-      document.getElementById("welcomeMsg").textContent = `Welcome, ${name}! Let's start learning ${selectedLanguage}.`;
-      document.getElementById("page2").classList.add("hidden");
-      document.getElementById("page3").classList.remove("hidden");
+    function selectLanguage(el, lang) {
+      document.querySelectorAll("#page1 .option-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      state.language = lang;
+      document.getElementById("err1").textContent = "";
+    }
+    function goPage2() {
+      if (!state.language) { document.getElementById("err1").textContent = "Please choose a language first."; return; }
+      document.getElementById("p2Lang").textContent = state.language;
+      showPage(2);
+    }
+    function goPage3() {
+      const name = document.getElementById("userName").value.trim();
+      const age = Number(document.getElementById("userAge").value.trim());
+      if (!name || !age || age < 5 || age > 120) {
+        document.getElementById("err2").textContent = "Please enter your name and a valid age (5–120).";
+        return;
+      }
+      state.name = name; state.age = age;
+      document.getElementById("err2").textContent = "";
+      document.getElementById("p3Badge").textContent = `Hi ${state.name} • Age ${state.age} • ${state.language}`;
+      showPage(3);
+    }
+    function selectLevel(el, level) {
+      document.querySelectorAll("#page3 .level-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      state.level = level;
+      document.getElementById("err3").textContent = "";
+    }
+    function goPage4() {
+      if (!state.level) { document.getElementById("err3").textContent = "Please select your level."; return; }
+      document.getElementById("p4Name").textContent = state.name;
+      document.getElementById("p4Info").textContent = `${state.level} ${state.language} path`;
+      showPage(4);
+    }
+    function selectMode(el, mode) {
+      document.querySelectorAll("#page4 .option-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      state.mode = mode;
+      document.getElementById("err4").textContent = "";
+    }
+    function goPage5() {
+      if (!state.mode) { document.getElementById("err4").textContent = "Please choose Start Quiz or Start Learning."; return; }
+      document.getElementById("p5Summary").textContent = `${state.name} • ${state.language} • ${state.level}`;
+      const container = document.getElementById("p5Content");
+      if (state.mode === "learn") {
+        document.getElementById("p5Title").textContent = `${state.language} Starter Lesson`;
+        document.getElementById("p5Subtitle").textContent = "Here are 3 essential phrases to get you started:";
+        const rows = lessons[state.language].map(([en, tr]) => `<div class="lesson-word"><strong>${en}</strong><span>${tr}</span></div>`).join("");
+        container.innerHTML = `<div class="lesson-box">${rows}</div>`;
+      } else {
+        const q = quizzes[state.language];
+        document.getElementById("p5Title").textContent = `${state.language} Quick Quiz`;
+        document.getElementById("p5Subtitle").textContent = "Tap the correct answer below:";
+        const btns = q.opts.map((opt, idx) => `<button type="button" class="quiz-opt" onclick="checkQuiz(this, ${idx}, ${q.ans})">${opt}</button>`).join("");
+        container.innerHTML = `<div class="quiz-box"><strong>${q.q}</strong>${btns}<div id="quizFeedback" style="margin-top:10px;font-size:13px;font-weight:600;"></div></div>`;
+      }
+      showPage(5);
+    }
+    function checkQuiz(btn, chosen, correct) {
+      const buttons = btn.parentElement.querySelectorAll(".quiz-opt");
+      buttons.forEach(b => b.disabled = true);
+      const feedback = document.getElementById("quizFeedback");
+      if (chosen === correct) {
+        btn.classList.add("correct");
+        feedback.style.color = "#059669";
+        feedback.textContent = "Correct! Great job!";
+      } else {
+        btn.classList.add("wrong");
+        buttons[correct].classList.add("correct");
+        feedback.style.color = "#dc2626";
+        feedback.textContent = "Not quite — the correct answer is highlighted in green.";
+      }
+    }
+    function restartApp() {
+      state.language = ""; state.name = ""; state.age = ""; state.level = ""; state.mode = "";
+      document.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
+      document.getElementById("userName").value = "";
+      document.getElementById("userAge").value = "";
+      showPage(1);
     }
   </script>
 </body>
